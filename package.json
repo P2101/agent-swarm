@@ -1,0 +1,13 @@
+{
+  "name": "sorare-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dashboard personal de Sorare con conexión OAuth de solo lectura",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

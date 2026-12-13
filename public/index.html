@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101611" />
+    <title>Sorare Scout · Tu panel de rendimiento</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#inicio" aria-label="Sorare Scout inicio"><span class="brand-mark">S</span><span>SORARE<span class="brand-light">SCOUT</span></span></a>
+        <div class="side-label">ESPACIO DE TRABAJO</div>
+        <nav class="main-nav" aria-label="Navegación principal">
+          <a class="nav-link active" href="#inicio"><span class="nav-icon">▦</span>Resumen</a>
+          <a class="nav-link" href="#plantilla"><span class="nav-icon">♙</span>Mi plantilla<span class="nav-count">24</span></a>
+          <a class="nav-link" href="#partidos"><span class="nav-icon">◷</span>Próximos partidos</a>
+          <a class="nav-link" href="#analisis"><span class="nav-icon">⌁</span>Análisis</a>
+        </nav>
+        <div class="side-bottom">
+          <div class="connection-card"><span class="connection-dot" id="connection-dot"></span><div><strong id="connection-title">Modo demostración</strong><small id="connection-copy">Datos ficticios de ejemplo</small></div></div>
+          <button class="profile-button" id="connect-button"><span class="avatar" id="avatar">PS</span><span class="profile-text"><strong id="profile-name">Conectar Sorare</strong><small id="profile-sub">Solo lectura · OAuth</small></span><span class="profile-more">↗</span></button>
+        </div>
+      </aside>
+
+      <main class="main-content" id="inicio">
+        <header class="topbar"><div class="breadcrumb">SORARE <span>/</span> RESUMEN</div><div class="top-actions"><span class="updated-label"><i></i><span id="updated-at">Actualizado ahora</span></span><button class="icon-button" id="refresh-button" aria-label="Actualizar datos" title="Actualizar">⟳</button></div></header>
+        <section class="welcome-row"><div><div class="eyebrow"><span class="live-pill"><i></i> TEMPORADA 25/26</span><span class="muted">VISTA GENERAL</span></div><h1>Tu equipo,<br class="mobile-break" /> en perspectiva.</h1><p class="subtitle">Rendimiento, minutos y próximos encuentros en un solo lugar.</p></div><button class="primary-button" id="connect-cta"><span>↗</span> Conectar con Sorare</button></section>
+
+        <div class="demo-banner" id="demo-banner"><span class="demo-icon">i</span><div><strong>Vista previa con datos de ejemplo</strong><span>Conecta Sorare para cargar tu perfil. Las probabilidades y estadísticas reales aún están pendientes de integración.</span></div><button id="dismiss-demo" aria-label="Cerrar aviso">×</button></div>
+
+        <section class="stat-grid" aria-label="Indicadores principales">
+          <article class="stat-card"><div class="stat-heading"><span>Cartas en plantilla</span><span class="stat-symbol green">♙</span></div><div class="stat-number">24<span class="stat-unit">cartas</span></div><div class="stat-foot"><span class="foot-muted">en tu colección</span></div><div class="mini-bars" aria-hidden="true"><i style="height:34%"></i><i style="height:53%"></i><i style="height:46%"></i><i style="height:66%"></i><i style="height:53%"></i><i style="height:76%"></i><i style="height:64%"></i><i style="height:92%"></i><i style="height:75%"></i><i style="height:100%"></i></div></article>
+          <article class="stat-card"><div class="stat-heading"><span>Media últimos 15</span><span class="stat-symbol yellow">⌁</span></div><div class="stat-number">48.6<span class="stat-unit">pts</span></div><div class="stat-foot"><span class="trend up">↗ 3.2%</span><span class="foot-muted">vs. periodo anterior</span></div><div class="sparkline" aria-hidden="true"><svg viewBox="0 0 170 46" preserveAspectRatio="none"><path class="spark-fill" d="M0 39 L18 31 L34 34 L50 20 L67 25 L84 15 L102 22 L119 9 L136 17 L153 7 L170 12 L170 46 L0 46Z"/><path class="spark-path" d="M0 39 L18 31 L34 34 L50 20 L67 25 L84 15 L102 22 L119 9 L136 17 L153 7 L170 12"/></svg></div></article>
+          <article class="stat-card"><div class="stat-heading"><span>Probabilidad de jugar</span><span class="stat-symbol blue">◉</span></div><div class="stat-number">76<span class="stat-unit">%</span></div><div class="stat-foot"><span class="foot-muted">media de la plantilla</span></div><div class="progress-track"><span style="width:76%"></span></div><div class="progress-ends"><span>0%</span><span>100%</span></div></article>
+          <article class="stat-card"><div class="stat-heading"><span>Partidos esta semana</span><span class="stat-symbol purple">▣</span></div><div class="stat-number">8<span class="stat-unit">jugadores</span></div><div class="stat-foot"><span class="foot-muted">próximos 7 días</span></div><div class="week-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="week-labels"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div></article>
+        </section>
+
+        <section class="content-grid" id="plantilla">
+          <article class="panel roster-panel"><div class="panel-header"><div><div class="eyebrow muted">SEGUIMIENTO</div><h2>Jugadores destacados</h2></div><a href="#plantilla" class="text-link">Ver plantilla <span>→</span></a></div>
+            <div class="table-scroll"><table><thead><tr><th>JUGADOR</th><th>PRÓXIMO PARTIDO</th><th>JUEGA</th><th>MEDIA 15</th><th>TENDENCIA</th></tr></thead><tbody>
+              <tr><td><div class="player-cell"><span class="player-avatar p1">VT</span><span><b>V. Tsygankov</b><small>Girona · MED</small></span></div></td><td><span class="fixture">GIR <i>vs</i> RMA</span><small class="table-sub">Sáb, 16:15</small></td><td><span class="prob high">88%</span></td><td class="score">57.4</td><td><span class="trend up">↗ 12%</span></td></tr>
+              <tr><td><div class="player-cell"><span class="player-avatar p2">AG</span><span><b>A. Griezmann</b><small>Atlético · DEL</small></span></div></td><td><span class="fixture">ATM <i>vs</i> SEV</span><small class="table-sub">Dom, 18:30</small></td><td><span class="prob high">82%</span></td><td class="score">55.1</td><td><span class="trend up">↗ 6%</span></td></tr>
+              <tr><td><div class="player-cell"><span class="player-avatar p3">MA</span><span><b>M. Añor</b><small>Villarreal · MED</small></span></div></td><td><span class="fixture">VIL <i>vs</i> VAL</span><small class="table-sub">Dom, 21:00</small></td><td><span class="prob medium">64%</span></td><td class="score">49.8</td><td><span class="trend down">↘ 4%</span></td></tr>
+              <tr><td><div class="player-cell"><span class="player-avatar p4">JL</span><span><b>J. L. Fernández</b><small>Real Sociedad · DEF</small></span></div></td><td><span class="fixture">RSO <i>vs</i> ATH</span><small class="table-sub">Dom, 14:00</small></td><td><span class="prob low">41%</span></td><td class="score">43.2</td><td><span class="trend flat">→ 0%</span></td></tr>
+            </tbody></table></div>
+            <div class="table-note"><span class="note-dot"></span> Perfiles de muestra · No corresponden a tu cuenta</div>
+          </article>
+          <article class="panel fixtures-panel" id="partidos"><div class="panel-header"><div><div class="eyebrow muted">CALENDARIO</div><h2>En el horizonte</h2></div><button class="round-arrow" aria-label="Ver calendario completo">→</button></div>
+            <div class="fixture-list"><div class="fixture-item"><div class="fixture-date"><b>HOY</b><span>20:00</span></div><div class="fixture-teams"><span class="team-badge team-a">FCB</span><div><b>Barcelona <i>vs</i> Athletic</b><small>LaLiga · Jornada 14</small></div><span class="team-badge team-b">ATH</span></div><div class="match-odds"><span>Gana</span><b>62%</b></div></div>
+              <div class="fixture-item"><div class="fixture-date"><b>SÁB 29</b><span>16:15</span></div><div class="fixture-teams"><span class="team-badge team-c">GIR</span><div><b>Girona <i>vs</i> Real Madrid</b><small>LaLiga · Jornada 14</small></div><span class="team-badge team-d">RMA</span></div><div class="match-odds"><span>Gana</span><b>31%</b></div></div>
+              <div class="fixture-item"><div class="fixture-date"><b>DOM 30</b><span>18:30</span></div><div class="fixture-teams"><span class="team-badge team-e">ATM</span><div><b>Atlético <i>vs</i> Sevilla</b><small>LaLiga · Jornada 14</small></div><span class="team-badge team-f">SEV</span></div><div class="match-odds"><span>Gana</span><b>58%</b></div></div></div>
+            <div class="match-note"><span>i</span> Probabilidad orientativa de victoria local · Datos de ejemplo</div>
+          </article>
+        </section>
+
+        <section class="bottom-grid" id="analisis"><article class="panel score-panel"><div class="panel-header"><div><div class="eyebrow muted">FORMA RECIENTE</div><h2>Puntuación media</h2></div><button class="select-button">Últimas 15 <span>⌄</span></button></div><div class="chart-summary"><b>48.6 <span>pts</span></b><small><span class="trend up">↗ 3.2%</span> respecto a las 15 anteriores</small></div><div class="chart-wrap"><div class="chart-y"><span>60</span><span>45</span><span>30</span><span>15</span><span>0</span></div><svg class="score-chart" viewBox="0 0 720 160" preserveAspectRatio="none" role="img" aria-label="Gráfico de puntuación de ejemplo"><defs><linearGradient id="chartGradient" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#b5f25a" stop-opacity=".22"/><stop offset="100%" stop-color="#b5f25a" stop-opacity="0"/></linearGradient></defs><path class="chart-area" d="M0 105 C25 95 35 109 57 84 S95 76 112 89 S147 69 168 75 S200 99 224 66 S258 53 280 72 S316 87 336 53 S376 48 393 61 S427 71 449 43 S483 38 505 57 S542 80 560 48 S596 30 617 45 S655 61 674 31 S703 24 720 20 L720 160 L0 160Z"/><path class="chart-line" d="M0 105 C25 95 35 109 57 84 S95 76 112 89 S147 69 168 75 S200 99 224 66 S258 53 280 72 S316 87 336 53 S376 48 393 61 S427 71 449 43 S483 38 505 57 S542 80 560 48 S596 30 617 45 S655 61 674 31 S703 24 720 20"/><circle cx="720" cy="20" r="4" class="chart-end"/></svg><div class="chart-x"><span>J-14</span><span>J-12</span><span>J-10</span><span>J-8</span><span>J-6</span><span>J-4</span><span>Último</span></div></div><div class="chart-foot">Datos agregados de muestra <span>ⓘ</span></div></article>
+          <article class="panel insight-panel"><div class="panel-header"><div><div class="eyebrow muted">LECTURA RÁPIDA</div><h2>Una mirada al equipo</h2></div><span class="sparkle">✳</span></div><div class="insight-item"><span class="insight-icon green-bg">↗</span><div><b>Buen momento en el medio</b><p>Los centrocampistas suman una media de <strong>51.2 puntos</strong> en las últimas jornadas.</p></div></div><div class="insight-item"><span class="insight-icon amber-bg">◷</span><div><b>Minutos por confirmar</b><p><strong>3 jugadores</strong> tienen una probabilidad estimada de titularidad inferior al 60%.</p></div></div><div class="insight-footer"><span class="status-pulse"></span> Análisis de ejemplo <span>·</span> No es recomendación</div></article></section>
+        <footer class="footer"><span>SORARE SCOUT <i>·</i> Panel personal</span><span>Las métricas predictivas son estimaciones, no garantías.</span></footer>
+      </main>
+    </div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

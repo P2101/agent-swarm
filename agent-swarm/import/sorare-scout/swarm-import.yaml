@@ -1,0 +1,16 @@
+version: 1
+skills:
+  - id: sorare-data
+    dir: skills/sorare-data
+  - id: sorare-analysis
+    dir: skills/sorare-analysis
+agents:
+  - name: Sorare Lead
+    instructions: agents/sorare-lead.md
+    skills: [sorare-analysis]
+  - name: Sorare Data
+    instructions: agents/sorare-data.md
+    skills: [sorare-data]
+  - name: Sorare Analyst
+    instructions: agents/sorare-analyst.md
+    skills: [sorare-analysis]
