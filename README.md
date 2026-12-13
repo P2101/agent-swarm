@@ -2,6 +2,10 @@
 
 Dashboard personal para consultar tu colección Sorare, los próximos partidos y estadísticas de rendimiento.
 
+![Captura del dashboard Sorare Scout con datos ficticios](docs/dashboard-demo.png)
+
+La captura y las métricas de la interfaz son datos ficticios; no muestran una cuenta Sorare real.
+
 ## Arrancar en local
 
 Necesitas Node.js 20 o posterior. Si `.env` aún no existe, copia `.env.example` a `.env`; si ya existe, añade las variables necesarias sin sobrescribirlo. Crea una aplicación OAuth en [Sorare Developer Settings](https://sorare.com/settings/developer) y rellena `SORARE_CLIENT_ID`, `SORARE_CLIENT_SECRET` y `APP_SESSION_SECRET`. Registra `http://localhost:3000/auth/sorare/callback` como URL de retorno en Sorare.
@@ -46,3 +50,21 @@ Agent Swarm ofrece su interfaz de administración en `app.agent-swarm.dev` conec
 5. Persistir sesiones de forma cifrada si se despliega fuera del entorno local y añadir protección operativa para producción.
 
 No pongas contraseñas de Sorare en `.env`. La conexión es mediante OAuth. No compartas el archivo `.env` ni subas sus valores al repositorio.
+
+## Pruebas
+
+Requiere Node.js 20 o posterior. Las pruebas usan respuestas OAuth y GraphQL simuladas; no necesitan credenciales ni hacen solicitudes a Sorare.
+
+```bash
+npm test
+```
+
+GitHub Actions ejecuta estas pruebas en Node.js 20 y 22. Dependabot revisa semanalmente las dependencias npm y las GitHub Actions.
+
+## Seguridad y contribuciones
+
+Consulta [SECURITY.md](SECURITY.md) para reportar vulnerabilidades y [CONTRIBUTING.md](CONTRIBUTING.md) para proponer cambios. Las plantillas están disponibles para issues y pull requests.
+
+## Licencia
+
+Este repositorio aún no tiene una licencia. La publicación del código no concede por sí misma permiso para reutilizarlo. Añadiremos una licencia cuando se decidan los permisos deseados.

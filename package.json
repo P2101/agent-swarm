@@ -5,7 +5,8 @@
   "type": "module",
   "description": "Dashboard personal de Sorare con conexión OAuth de solo lectura",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test"
   },
   "engines": {
     "node": ">=20"
