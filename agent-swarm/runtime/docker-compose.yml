@@ -28,6 +28,9 @@ services:
       - MEMORY_RATERS=${MEMORY_RATERS-implicit-citation,explicit-self}
       - MEMORY_DEMOTION_FLOOR=${MEMORY_DEMOTION_FLOOR-0.5}
       - CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
+      - OPENROUTER_BASE_URL=${OPENROUTER_BASE_URL:-}
+      - MODEL_OVERRIDE=${MODEL_OVERRIDE:-}
       - MCP_BASE_URL=http://localhost:3013
       - APP_URL=https://app.agent-swarm.dev
       - SWARM_IMPORT_SOURCES=[{"id":"sorare-scout","type":"dir","path":"/import/sorare-scout","onConflict":"overwrite"}]
@@ -61,6 +64,9 @@ services:
     environment:
       - HARNESS_PROVIDER=${HARNESS_PROVIDER}
       - CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
+      - OPENROUTER_BASE_URL=${OPENROUTER_BASE_URL:-}
+      - MODEL_OVERRIDE=${MODEL_OVERRIDE:-}
       - API_KEY=${API_KEY}
       - ANONYMIZED_TELEMETRY=${ANONYMIZED_TELEMETRY:-}
       - DESPLEGA_TELEMETRY_ENV=${DESPLEGA_TELEMETRY_ENV:-}
@@ -81,6 +87,7 @@ services:
       - swarm_logs:/logs
       - swarm_shared:/workspace/shared
       - swarm_lead:/workspace/personal
+      - ./pi-models.json:/home/worker/.pi/agent/models.json:ro
       - ./certs/host.pem:/etc/ssl/certs/sorare-mcp.pem:ro
 
     restart: unless-stopped
@@ -98,6 +105,9 @@ services:
     environment:
       - HARNESS_PROVIDER=${HARNESS_PROVIDER}
       - CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
+      - OPENROUTER_BASE_URL=${OPENROUTER_BASE_URL:-}
+      - MODEL_OVERRIDE=${MODEL_OVERRIDE:-}
       - API_KEY=${API_KEY}
       - ANONYMIZED_TELEMETRY=${ANONYMIZED_TELEMETRY:-}
       - DESPLEGA_TELEMETRY_ENV=${DESPLEGA_TELEMETRY_ENV:-}
@@ -118,6 +128,7 @@ services:
       - swarm_logs:/logs
       - swarm_shared:/workspace/shared
       - swarm_worker_coder_1:/workspace/personal
+      - ./pi-models.json:/home/worker/.pi/agent/models.json:ro
       - ./certs/host.pem:/etc/ssl/certs/sorare-mcp.pem:ro
 
     restart: unless-stopped
@@ -135,6 +146,9 @@ services:
     environment:
       - HARNESS_PROVIDER=${HARNESS_PROVIDER}
       - CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
+      - OPENROUTER_BASE_URL=${OPENROUTER_BASE_URL:-}
+      - MODEL_OVERRIDE=${MODEL_OVERRIDE:-}
       - API_KEY=${API_KEY}
       - ANONYMIZED_TELEMETRY=${ANONYMIZED_TELEMETRY:-}
       - DESPLEGA_TELEMETRY_ENV=${DESPLEGA_TELEMETRY_ENV:-}
@@ -155,6 +169,7 @@ services:
       - swarm_logs:/logs
       - swarm_shared:/workspace/shared
       - swarm_worker_coder_2:/workspace/personal
+      - ./pi-models.json:/home/worker/.pi/agent/models.json:ro
       - ./certs/host.pem:/etc/ssl/certs/sorare-mcp.pem:ro
 
     restart: unless-stopped

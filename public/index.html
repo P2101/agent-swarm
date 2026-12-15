@@ -23,7 +23,7 @@
         </nav>
         <div class="side-bottom">
           <div class="connection-card"><span class="connection-dot" id="connection-dot"></span><div><strong id="connection-title">Modo demostración</strong><small id="connection-copy">Datos ficticios de ejemplo</small></div></div>
-          <button class="profile-button" id="connect-button"><span class="avatar" id="avatar">PS</span><span class="profile-text"><strong id="profile-name">Conectar Sorare</strong><small id="profile-sub">Solo lectura · OAuth</small></span><span class="profile-more">↗</span></button>
+          <button class="profile-button" id="connect-button"><span class="avatar" id="avatar">PS</span><span class="profile-text"><strong id="profile-name">Conectar Sorare</strong><small id="profile-sub">Solo lectura · GraphQL</small></span><span class="profile-more">↗</span></button>
         </div>
       </aside>
 
@@ -32,6 +32,28 @@
         <section class="welcome-row"><div><div class="eyebrow"><span class="live-pill"><i></i> TEMPORADA 25/26</span><span class="muted">VISTA GENERAL</span></div><h1>Tu equipo,<br class="mobile-break" /> en perspectiva.</h1><p class="subtitle">Rendimiento, minutos y próximos encuentros en un solo lugar.</p></div><button class="primary-button" id="connect-cta"><span>↗</span> Conectar con Sorare</button></section>
 
         <div class="demo-banner" id="demo-banner"><span class="demo-icon">i</span><div><strong>Vista previa con datos de ejemplo</strong><span>Conecta Sorare para cargar tu perfil. Las probabilidades y estadísticas reales aún están pendientes de integración.</span></div><button id="dismiss-demo" aria-label="Cerrar aviso">×</button></div>
+
+        <dialog class="login-dialog" id="login-dialog" aria-labelledby="login-title">
+          <form id="login-form" class="login-form">
+            <button type="button" class="login-close" id="login-close" aria-label="Cerrar">×</button>
+            <div class="eyebrow muted">CONECTA TU CUENTA</div>
+            <h2 id="login-title">Iniciar sesión en Sorare</h2>
+            <p class="login-copy">El navegador calcula el hash bcrypt requerido por la API. La contraseña no se envía a este servidor ni se guarda.</p>
+            <label for="login-email">Correo electrónico</label>
+            <input id="login-email" name="email" type="email" autocomplete="username" required maxlength="254" />
+            <div id="password-fields">
+              <label for="login-password">Contraseña</label>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" required />
+            </div>
+            <div id="otp-fields" hidden>
+              <label for="login-otp">Código de verificación de Sorare</label>
+              <input id="login-otp" name="otp" inputmode="numeric" autocomplete="one-time-code" />
+            </div>
+            <p class="login-error" id="login-error" role="alert" hidden></p>
+            <button class="primary-button login-submit" id="login-submit" type="submit">Continuar con Sorare</button>
+            <p class="login-warning">Sorare indica que el JWT dura 30 días y no se puede revocar. Cerrar sesión lo elimina de este proceso local.</p>
+          </form>
+        </dialog>
 
         <section class="stat-grid" aria-label="Indicadores principales">
           <article class="stat-card"><div class="stat-heading"><span>Cartas en plantilla</span><span class="stat-symbol green">♙</span></div><div class="stat-number">24<span class="stat-unit">cartas</span></div><div class="stat-foot"><span class="foot-muted">en tu colección</span></div><div class="mini-bars" aria-hidden="true"><i style="height:34%"></i><i style="height:53%"></i><i style="height:46%"></i><i style="height:66%"></i><i style="height:53%"></i><i style="height:76%"></i><i style="height:64%"></i><i style="height:92%"></i><i style="height:75%"></i><i style="height:100%"></i></div></article>
@@ -63,6 +85,7 @@
         <footer class="footer"><span>SORARE SCOUT <i>·</i> Panel personal</span><span>Las métricas predictivas son estimaciones, no garantías.</span></footer>
       </main>
     </div>
+    <script src="/vendor/bcrypt.js" defer></script>
     <script src="/app.js" defer></script>
   </body>
 </html>

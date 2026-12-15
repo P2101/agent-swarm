@@ -32,10 +32,12 @@ function send(res, status, body, type = 'application/json; charset=utf-8', heade
   res.end(type.startsWith('application/json') ? JSON.stringify(body) : body);
 }
 
-async function sorareGraphql(query, accessToken, variables = {}, fetchImpl = fetch) {
+async function sorareGraphql(query, accessToken, variables = {}, fetchImpl = fetch, jwtAud = '') {
+  const headers = { 'content-type': 'application/json', authorization: `Bearer ${accessToken}` };
+  if (jwtAud) headers['JWT-AUD'] = jwtAud;
   const response = await fetchImpl('https://api.sorare.com/graphql', {
     method: 'POST',
-    headers: { 'content-type': 'application/json', authorization: `Bearer ${accessToken}` },
+    headers,
     body: JSON.stringify({ query, variables }),
   });
   const result = await response.json();
@@ -116,9 +118,9 @@ async function handleMcp(req, res, dependencies) {
       return rpc({ content: [{ type: 'text', text: JSON.stringify({ connected: Boolean(session) }) }], structuredContent: { connected: Boolean(session) } });
     }
     const session = await getActiveSorareSession(dependencies);
-    if (!session) return rpc({ isError: true, content: [{ type: 'text', text: 'Sorare no está conectado. Abre el dashboard local y conecta la cuenta con OAuth.' }] });
+    if (!session) return rpc({ isError: true, content: [{ type: 'text', text: 'Sorare no está conectado. Abre el dashboard local y conecta la cuenta.' }] });
     if (name === 'sorare_profile') {
-      const data = await sorareGraphql('query SorareScoutProfile { currentUser { slug nickname } }', session.accessToken, {}, fetchImpl);
+      const data = await sorareGraphql('query SorareScoutProfile { currentUser { slug nickname } }', session.accessToken, {}, fetchImpl, session.jwtAud);
       return rpc({ content: [{ type: 'text', text: JSON.stringify(data.currentUser) }], structuredContent: data.currentUser });
     }
     if (name === 'sorare_graphql_read') {
@@ -127,7 +129,7 @@ async function handleMcp(req, res, dependencies) {
         return rpc({ isError: true, content: [{ type: 'text', text: 'Solo se aceptan consultas GraphQL de lectura de hasta 10 000 caracteres.' }] });
       }
       const variables = args.variables && typeof args.variables === 'object' && !Array.isArray(args.variables) ? args.variables : {};
-      const data = await sorareGraphql(query, session.accessToken, variables, fetchImpl);
+      const data = await sorareGraphql(query, session.accessToken, variables, fetchImpl, session.jwtAud);
       return rpc({ content: [{ type: 'text', text: JSON.stringify(data) }], structuredContent: data });
     }
     return rpcError(-32602, `Unknown Sorare tool: ${String(name)}`);
@@ -188,11 +190,54 @@ const server = createServer(async (req, res) => {
 
     if (url.pathname === '/mcp') return await handleMcp(req, res, dependencies);
 
+    if (req.method === 'GET' && url.pathname === '/api/sorare/salt') {
+      const email = url.searchParams.get('email') || '';
+      if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return send(res, 400, { error: 'Introduce un correo válido.' });
+      const saltResponse = await fetchImpl(`https://api.sorare.com/api/v1/users/${encodeURIComponent(email)}`);
+      const saltData = await saltResponse.json();
+      if (!saltResponse.ok || typeof saltData.salt !== 'string' || !/^\$2[aby]\$\d\d\$/.test(saltData.salt)) return send(res, 502, { error: 'Sorare no devolvió una sal válida para esta cuenta.' });
+      return send(res, 200, { salt: saltData.salt }, 'application/json; charset=utf-8', { 'Cache-Control': 'no-store' });
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/sorare/login') {
+      const expectedOrigin = `http://${req.headers.host || 'localhost'}`;
+      if (req.headers.origin !== expectedOrigin) return send(res, 403, { error: 'Origen de inicio de sesión no válido.' });
+      let payload;
+      try { payload = await readJsonBody(req, 16 * 1024); }
+      catch { return send(res, 400, { error: 'Solicitud de inicio de sesión no válida.' }); }
+      const email = String(payload.email || '');
+      const passwordHash = String(payload.passwordHash || '');
+      const isOtp = Boolean(payload.otpSessionChallenge && payload.otpAttempt);
+      if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || (!isOtp && !/^\$2[aby]\$\d\d\$[./A-Za-z0-9]{53}$/.test(passwordHash))) {
+        return send(res, 400, { error: 'Datos de inicio de sesión no válidos.' });
+      }
+      const aud = 'sorare-scout-local';
+      const input = isOtp
+        ? { otpSessionChallenge: String(payload.otpSessionChallenge).slice(0, 256), otpAttempt: String(payload.otpAttempt).slice(0, 32) }
+        : { email, password: passwordHash };
+      const query = `mutation SignInMutation($input: signInInput!) { signIn(input: $input) { currentUser { slug } jwtToken(aud: "${aud}") { token expiredAt } otpSessionChallenge errors { message } } }`;
+      const response = await fetchImpl('https://api.sorare.com/graphql', {
+        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ operationName: 'SignInMutation', query, variables: { input } }),
+      });
+      const result = await response.json();
+      if (!response.ok || result.errors?.length) return send(res, 502, { error: result.errors?.[0]?.message || 'Sorare no pudo completar el inicio de sesión.' });
+      const signIn = result.data?.signIn;
+      if (signIn?.otpSessionChallenge) return send(res, 200, { otpRequired: true, challenge: signIn.otpSessionChallenge });
+      if (signIn?.errors?.length || !signIn?.currentUser || !signIn?.jwtToken?.token) {
+        return send(res, 401, { error: signIn?.errors?.map((item) => item.message).filter(Boolean).join(' ') || 'Sorare no ha aceptado el inicio de sesión.' });
+      }
+      const sid = randomBytes(32).toString('hex');
+      const expiresAt = Date.parse(signIn.jwtToken.expiredAt) || Date.now() + 30 * 24 * 60 * 60 * 1000;
+      sessions.set(sid, { accessToken: signIn.jwtToken.token, jwtAud: aud, expiresAt });
+      activeSorareSessionId = sid;
+      return send(res, 200, { connected: true, user: signIn.currentUser }, 'application/json; charset=utf-8', { 'Set-Cookie': sessionCookie(sid), 'Cache-Control': 'no-store' });
+    }
+
     if (req.method === 'GET' && url.pathname === '/api/session') {
       const session = getSession(req);
       if (!session) return send(res, 200, { connected: false });
       if (session.data.expiresAt < Date.now()) {
-        if (!session.data.refreshToken) { sessions.delete(session.sid); return send(res, 200, { connected: false, expired: true }); }
+        if (session.data.jwtAud || !session.data.refreshToken) { sessions.delete(session.sid); return send(res, 200, { connected: false, expired: true }); }
         const form = new URLSearchParams({ client_id: env.SORARE_CLIENT_ID, client_secret: env.SORARE_CLIENT_SECRET, refresh_token: session.data.refreshToken, grant_type: 'refresh_token' });
         const refreshResponse = await fetchImpl('https://api.sorare.com/oauth/token', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: form });
         const refreshed = await refreshResponse.json();
@@ -201,7 +246,7 @@ const server = createServer(async (req, res) => {
         session.data.refreshToken = refreshed.refresh_token || session.data.refreshToken;
         session.data.expiresAt = Date.now() + (refreshed.expires_in || 7200) * 1000;
       }
-      const data = await sorareGraphql('query DashboardMe { currentUser { slug nickname } }', session.data.accessToken, {}, fetchImpl);
+      const data = await sorareGraphql('query DashboardMe { currentUser { slug nickname } }', session.data.accessToken, {}, fetchImpl, session.data.jwtAud);
       return send(res, 200, { connected: true, user: data.currentUser });
     }
 
@@ -233,7 +278,7 @@ async function start() {
   await loadEnv();
   const port = Number(process.env.PORT || 3000);
   const server = createApp();
-  server.listen(port, () => console.log(`Dashboard Sorare disponible en http://localhost:${port}`));
+  server.listen(port, '127.0.0.1', () => console.log(`Dashboard Sorare disponible en http://localhost:${port}`));
 if (process.env.SORARE_MCP_TLS_PFX && process.env.SORARE_MCP_TLS_PASSPHRASE) {
   const pfxPath = process.env.SORARE_MCP_TLS_PFX;
   const pfx = await readFile(pfxPath);
