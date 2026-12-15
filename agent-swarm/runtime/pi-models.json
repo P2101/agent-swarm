@@ -1,13 +1,13 @@
 {
   "providers": {
     "openrouter": {
-      "baseUrl": "https://api.deepseek.com",
+      "baseUrl": "https://ollama.com/v1",
       "api": "openai-completions",
-      "apiKey": "OPENROUTER_API_KEY",
+      "apiKey": "OLLAMA_API_KEY",
       "models": [
         {
-          "id": "deepseek-flash",
-          "name": "DeepSeek V4.1 Flash",
+          "id": "deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash (Ollama Cloud)",
           "reasoning": true,
           "input": ["text"],
           "contextWindow": 65536,
